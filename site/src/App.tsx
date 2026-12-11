@@ -1,21 +1,26 @@
 import { useState } from 'react'
-import SearchBar from './components/SearchBar'
-import './App.css'
+import LivingDetails from './components/LivingDetails'
 
 function App() {
   const [submittedSearch, setSubmittedSearch] = useState('')
+  const [responseData, setResponseData] = useState<unknown>(null)
+
+  const handleSearch = (query: string, data: unknown) => {
+    setSubmittedSearch(query)
+    setResponseData(data)
+  }
 
   return (
     <main className="app">
       <section className="search-panel">
-        <SearchBar
-          placeholder="Enter Eircode or address..."
-          onSearch={setSubmittedSearch}
-        />
+        <LivingDetails onSearch={handleSearch} />
         {submittedSearch && (
-          <p className="search-result" aria-live="polite">
-            Searching for <strong>{submittedSearch}</strong>
-          </p>
+          <section aria-live="polite">
+            <p>
+              Searched for <strong>{submittedSearch}</strong>
+            </p>
+            <pre>{JSON.stringify(responseData, null, 2)}</pre>
+          </section>
         )}
       </section>
     </main>
