@@ -5,7 +5,7 @@ interface LivingDetailsProps {
   onSearch: (query: string, responseData: unknown) => void
 }
 
-const API_URL = 'https://7yx8upfbp4.execute-api.eu-north-1.amazonaws.com/dev'
+const API_URL = 'https://7yx8upfbp4.execute-api.eu-north-1.amazonaws.com/testing'
 
 const EIRCODE_PATTERN = /^[AC-FHKNPRTV-Y][0-9][0-9AC-FHKNPRTV-Y] ?[0-9AC-FHKNPRTV-Y]{4}$/i
 
@@ -32,7 +32,7 @@ function LivingDetails({ placeholder = 'Enter an Eircode', onSearch }: LivingDet
     setIsSubmitting(true)
 
     try {
-      const response = await fetch(API_URL, {
+      const response = await fetch(API_URL + '/dev', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ eircode: trimmedQuery }),
